@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>DevPortfolio | BALUKU EDGAR MUGISA</title>
+  <!-- Google Fonts + simple reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f9fafc;
+      color: #1e293b;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* container utility */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* navigation */
+    nav {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 1rem 2rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .logo a {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #334155;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #2563eb;
+    }
+
+    /* page sections */
+    .page {
+      display: none;
+      padding: 3rem 0 5rem 0;
+      animation: fade 0.3s ease;
+    }
+
+    .active-page {
+      display: block;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(6px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* hero / main */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+      justify-content: space-between;
+      margin: 2rem 0 3rem;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .hero-text .highlight {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      margin: 1rem 0 1.5rem;
+      color: #475569;
+      max-width: 550px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+      background: white;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      border: none;
+      color: white;
+      box-shadow: 0 4px 8px rgba(37,99,235,0.2);
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    /* Circular profile picture styling - using local image */
+    .hero-avatar {
+      background: linear-gradient(145deg, #eef2ff, #ffffff);
+      padding: 0.6rem;
+      border-radius: 50%;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 180px;
+      height: 180px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .profile-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    /* fallback styling in case image fails - shows icon */
+    .hero-avatar .fallback-icon {
+      display: none;
+      font-size: 9rem;
+      color: #2563eb;
+    }
+
+    /* cards grid for projects */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 2rem 0 1.5rem 0;
+      border-left: 5px solid #2563eb;
+      padding-left: 1rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.5rem;
+      transition: 0.2s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+      border: 1px solid #eef2ff;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: #cbd5e1;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.08);
+    }
+
+    .project-icon {
+      font-size: 2.2rem;
+      color: #2563eb;
+      margin-bottom: 1rem;
+    }
+
+    .project-card h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .project-links {
+      margin-top: 1.2rem;
+      display: flex;
+      gap: 1rem;
+    }
+
+    .project-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2563eb;
+      font-size: 0.9rem;
+    }
+
+    /* skills grid */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .skill-badge {
+      background: white;
+      border-radius: 60px;
+      padding: 0.7rem 1.6rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      border: 1px solid #e2e8f0;
+      transition: 0.1s;
+    }
+
+    .skill-badge i {
+      font-size: 1.2rem;
+      color: #2563eb;
+    }
+
+    /* contact form & info */
+    .contact-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      margin-top: 2rem;
+    }
+
+    .contact-form {
+      flex: 1.5;
+      background: white;
+      padding: 2rem;
+      border-radius: 28px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.03);
+      border: 1px solid #eef2ff;
+    }
+
+    .contact-info {
+      flex: 1;
+      background: #ffffffd9;
+      padding: 2rem;
+      border-radius: 28px;
+      border: 1px solid #eef2ff;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 20px;
+      font-family: inherit;
+      background: #fff;
+      transition: 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    }
+
+    button[type="submit"] {
+      background: #2563eb;
+      border: none;
+      padding: 0.9rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+      width: 100%;
+    }
+
+    .social-links {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .social-links a {
+      color: #334155;
+      font-size: 1.5rem;
+      transition: 0.2s;
+    }
+
+    .social-links a:hover {
+      color: #2563eb;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 2rem;
+      color: #5b6e8c;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 700px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .btn-group {
+        justify-content: center;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .container {
+        padding: 0 1.2rem;
+      }
+      .hero-avatar {
+        width: 140px;
+        height: 140px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-container">
+    <div class="logo"><a href="#">EDGAR.dev</a></div>
+    <ul class="nav-links">
+      <li><a href="#" data-page="home" class="nav-link active">Home</a></li>
+      <li><a href="#" data-page="projects" class="nav-link">Projects</a></li>
+      <li><a href="#" data-page="skills" class="nav-link">Skills</a></li>
+      <li><a href="#" data-page="contact" class="nav-link">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <!-- ========== HOME PAGE ========== -->
+  <div id="home-page" class="page active-page">
+    <div class="container">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>Hi, I'm <span class="highlight">BALUKU EDGAR MUGISA</span><br>creative developer & maker</h1>
+          <p>I am a Christian currently offering a bachelors of Science in Computer Science at UGANDA CHRISTIAN UNIVERSITY and I build immersive web apps, games, and tools. Passionate about Python, game dev with Unity/Blender, and crafting full-stack web solutions.</p>
+          <div class="btn-group">
+            <a href="#" class="btn btn-primary" data-page="projects">View projects <i class="fas fa-arrow-right"></i></a>
+            <a href="#" class="btn btn-outline" data-page="contact">Let's talk</a>
+          </div>
+        </div>
+        <div class="hero-avatar">
+          <!-- circular profile picture from local "images" folder -->
+          <!-- Replace "your-photo.jpg" with the actual filename of your image inside the images folder -->
+          <img class="profile-img" src="images/IMG-20250729-WA0113.jpg" alt="Baluku Edgar Mugisa" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <i class="fas fa-code fallback-icon"></i>
+        </div>
+      </div>
+
+      <div style="margin: 3rem 0 2rem;">
+        <div class="section-title">Featured stack</div>
+        <div class="skills-grid" style="margin-top: 0;">
+          <span class="skill-badge"><i class="fab fa-python"></i> Python</span>
+          <span class="skill-badge"><i class="fab fa-js"></i> JavaScript/TS</span>
+          <span class="skill-badge"><i class="fab fa-react"></i> React</span>
+          <span class="skill-badge"><i class="fas fa-gamepad"></i> Unity</span>
+          <span class="skill-badge"><i class="fas fa-cube"></i> Blender</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title">What I do</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1rem 0 2rem;">
+          <div style="flex:1; min-width: 200px; background: white; border-radius: 24px; padding: 1.5rem;">
+            <i class="fas fa-globe" style="font-size: 2rem; color:#2563eb;"></i>
+            <h3 style="margin: 0.7rem 0;">Web Dev</h3>
+            <p style="color: #475569;">Full‑stack, responsive sites & web apps using HTML/CSS/JS + modern frameworks.</p>
+          </div>
+          <div style="flex:1; min-width: 200px; background: white; border-radius: 24px; padding: 1.5rem;">
+            <i class="fas fa-dice-d6" style="font-size: 2rem; color:#2563eb;"></i>
+            <h3 style="margin: 0.7rem 0;">Game Dev</h3>
+            <p style="color: #475569;">Unity 2D/3D, C#, Blender assets, and interactive real-time experiences.</p>
+          </div>
+          <div style="flex:1; min-width: 200px; background: white; border-radius: 24px; padding: 1.5rem;">
+            <i class="fas fa-robot" style="font-size: 2rem; color:#2563eb;"></i>
+            <h3 style="margin: 0.7rem 0;">Python</h3>
+            <p style="color: #475569;">Automation, back-end APIs, data processing and scripting.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PROJECTS PAGE ========== -->
+  <div id="projects-page" class="page">
+    <div class="container">
+      <div class="section-title">🚀 My projects</div>
+      <p style="margin-bottom: 2rem; color: #334155;">Here are some of my best works click on links to GitHub repositories.</p>
+      <div class="projects-grid" id="projects-grid-container">
+        <!-- projects injected via js -->
+      </div>
+      <div style="margin-top: 2rem; text-align: center;">
+        <p><i class="fab fa-github"></i> More on <a href="#" style="color:#2563eb;" id="github-mock-link">GitHub →</a> (github.com/editar21)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SKILLS PAGE ========== -->
+  <div id="skills-page" class="page">
+    <div class="container">
+      <div class="section-title">⚡ Technical Arsenal</div>
+      <p style="margin-bottom: 1rem;">Tools & technologies I master to bring ideas to life.</p>
+      <div class="skills-grid" id="skills-list">
+        <!-- filled with js -->
+      </div>
+      <div style="margin-top: 3rem;">
+        <div class="section-title">Creative workflow</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem; background: white; padding: 1.5rem; border-radius: 24px;">
+          <div><i class="fas fa-check-circle" style="color: #2563eb;"></i> Version control (Git)</div>
+          <div><i class="fas fa-check-circle" style="color: #2563eb;"></i> Responsive design</div>
+          <div><i class="fas fa-check-circle" style="color: #2563eb;"></i> 3D modeling (Blender)</div>
+          <div><i class="fas fa-check-circle" style="color: #2563eb;"></i> Unity Editor & scripting</div>
+          <div><i class="fas fa-check-circle" style="color: #2563eb;"></i> Python FastAPI / Flask</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== CONTACT PAGE ========== -->
+  <div id="contact-page" class="page">
+    <div class="container">
+      <div class="section-title">📬 Get in touch</div>
+      <div class="contact-wrapper">
+        <div class="contact-form">
+          <h3>Send a message</h3>
+          <form id="contact-form-action">
+            <div class="form-group">
+              <input type="text" id="name" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+              <input type="email" id="email" placeholder="Email address" required>
+            </div>
+            <div class="form-group">
+              <textarea rows="4" id="message" placeholder="Tell me about your project or just say hi!" required></textarea>
+            </div>
+            <button type="submit">Send message <i class="fas fa-paper-plane"></i></button>
+            <p id="form-feedback" style="margin-top: 0.8rem; font-size: 0.85rem; color: green;"></p>
+          </form>
+        </div>
+        <div class="contact-info">
+          <h3>Let's connect</h3>
+          <p><i class="fas fa-envelope"></i> edgarbaluku84@gmail.com</p>
+          <p><i class="fab fa-discord"></i> edga21</p>
+          <p><i class="fab fa-github"></i> editar21</p>
+
+          <div class="social-links">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>© 2026 Baluku Edgar Mugisa — Portfolio. </p>
+</footer>
+
+<script>
+  // ---------- PAGE NAVIGATION ----------
+  const pages = {
+    home: document.getElementById('home-page'),
+    projects: document.getElementById('projects-page'),
+    skills: document.getElementById('skills-page'),
+    contact: document.getElementById('contact-page')
+  };
+
+  const navLinks = document.querySelectorAll('.nav-link');
+  function activatePage(pageId) {
+    Object.keys(pages).forEach(key => {
+      pages[key].classList.remove('active-page');
+    });
+    pages[pageId].classList.add('active-page');
+    // update active nav style
+    navLinks.forEach(link => {
+      const linkPage = link.getAttribute('data-page');
+      if (linkPage === pageId) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+    // push state for clean url (optional)
+    history.pushState({ page: pageId }, '', `#${pageId}`);
+  }
+
+  function handleNavClick(e) {
+    e.preventDefault();
+    const page = this.getAttribute('data-page');
+    if (page && pages[page]) activatePage(page);
+  }
+
+  navLinks.forEach(link => link.addEventListener('click', handleNavClick));
+
+  // also buttons that have data-page attribute (home page buttons)
+  document.querySelectorAll('[data-page]').forEach(el => {
+    if(el.classList && el.classList.contains('btn')) {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetPage = el.getAttribute('data-page');
+        if(targetPage && pages[targetPage]) activatePage(targetPage);
+      });
+    }
+  });
+
+  // initial check on hash / default
+  function checkHash() {
+    let hash = window.location.hash.slice(1);
+    if(hash && pages[hash]) activatePage(hash);
+    else activatePage('home');
+  }
+  window.addEventListener('popstate', () => {
+    let hash = window.location.hash.slice(1);
+    if(hash && pages[hash]) activatePage(hash);
+    else activatePage('home');
+  });
+  checkHash();
+
+  // ---------- PROJECTS data ----------
+  const projectsData = [
+    {
+      title: "Zecta AI Assistant",
+      desc: "An assistanyt that is for enabling smart home automation between different devices.",
+      tech: "Python ,Virtual Environment",
+      codeLink: "https://github.com/editar21/zectaAI_repo",
+      demoLink: "#",
+      icon: "fa-cube"
+    },
+    {
+      title: "Findie",
+      desc: "A real time tracking system that uses API's from google maps.",
+      tech: "React ,typescript",
+      codeLink: "https://github.com/editar21/findie-app",
+      demoLink: "#",
+      icon: "fa-gamepad"
+    },
+    {
+      title: "UniHostel",
+      desc: "Its an interactive app that allows students and hostel owners to interact and book for hostels.",
+      tech: "React,typescript",
+      codeLink: "https://github.com/editar21/unihostel-real",
+      demoLink: "#",
+      icon: "fa-tasks"
+    },
+    {
+      title: "GOODLIFE WEBSITE",
+      desc: "A school's website.",
+      tech: " javascprit HTML/CSS",
+      codeLink: "https://github.com/editar21/good1",
+      demoLink: "#",
+      icon: "fa-palette"
+    },
+    {
+      title: "zedex website",
+      desc: "Zedex website is a website for a tech company .",
+      tech: "html css js",
+      codeLink: "https://github.com/editar21/zedex_website",
+      demoLink: "#",
+      icon: "fa-robot"
+    },
+    {
+      title: "Portfolio Website (this one)",
+      desc: "Responsive multi-page portfolio, vanilla HTML/CSS/JS, ready for GitHub hosting.",
+      tech: "HTML5, CSS3, JavaScript",
+      codeLink: "https://github.com/yourusername/portfolio",
+      demoLink: "#",
+      icon: "fa-window-maximize"
+    }
+  ];
+
+  function renderProjects() {
+    const container = document.getElementById('projects-grid-container');
+    if(!container) return;
+    container.innerHTML = '';
+    projectsData.forEach(proj => {
+      const card = document.createElement('div');
+      card.className = 'project-card';
+      card.innerHTML = `
+        <div class="project-icon"><i class="fas ${proj.icon}"></i></div>
+        <h3>${proj.title}</h3>
+        <p style="margin: 0.5rem 0; font-size: 0.9rem; color: #475569;">${proj.desc}</p>
+        <p style="font-size: 0.75rem; color: #6c86a3;"><i class="fas fa-code-branch"></i> ${proj.tech}</p>
+        <div class="project-links">
+          <a href="${proj.demoLink}" target="_blank"><i class="fas fa-external-link-alt"></i> Demo</a>
+          <a href="${proj.codeLink}" target="_blank"><i class="fab fa-github"></i> Code</a>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  // skills rendering
+  const skillsMaster = [
+    { name: "Python", icon: "fab fa-python" },
+    { name: "Web Development (Full Stack)", icon: "fas fa-code" },
+    { name: "Game Development", icon: "fas fa-gamepad" },
+    { name: "HTML5 & CSS3", icon: "fab fa-html5" },
+    { name: "JavaScript (ES6+)", icon: "fab fa-js" },
+    { name: "Unity Engine", icon: "fas fa-cubes" },
+    { name: "Blender 3D", icon: "fas fa-cube" },
+    { name: "Responsive Design", icon: "fas fa-mobile-alt" },
+    { name: "Git & GitHub", icon: "fab fa-git-alt" }
+  ];
+
+  function renderSkills() {
+    const skillsContainer = document.getElementById('skills-list');
+    if(!skillsContainer) return;
+    skillsContainer.innerHTML = '';
+    skillsMaster.forEach(skill => {
+      const badge = document.createElement('div');
+      badge.className = 'skill-badge';
+      badge.innerHTML = `<i class="${skill.icon}"></i> ${skill.name}`;
+      skillsContainer.appendChild(badge);
+    });
+  }
+
+  // contact form handler
+  const contactForm = document.getElementById('contact-form-action');
+  const feedbackPara = document.getElementById('form-feedback');
+  if(contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(name && email && message) {
+        feedbackPara.innerHTML = '✨ Thanks ' + name + '! I’ll get back soon. (demo)';
+        feedbackPara.style.color = '#16a34a';
+        contactForm.reset();
+        setTimeout(() => { feedbackPara.innerHTML = ''; }, 3500);
+      } else {
+        feedbackPara.innerHTML = '❌ Please fill all fields.';
+        feedbackPara.style.color = '#dc2626';
+      }
+    });
+  }
+
+  // GitHub mock link
+  const githubMock = document.getElementById('github-mock-link');
+  if(githubMock) {
+    githubMock.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.open('https://github.com/yourusername', '_blank');
+    });
+  }
+  
+  renderProjects();
+  renderSkills();
+  
+  // Fix for social links (removed incorrect text inside icons)
+  const socialIcons = document.querySelectorAll('.social-links a i');
+  socialIcons.forEach(icon => {
+    if(icon.classList.contains('fa-github') && icon.innerHTML.trim() !== '') {
+      icon.innerHTML = '';
+    }
+    if(icon.classList.contains('fa-linkedin-in') && icon.innerHTML.trim() !== '') {
+      icon.innerHTML = '';
+    }
+  });
+</script>
+</body>
+</html>
